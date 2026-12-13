@@ -83,7 +83,8 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant
+          rm -f /usr/local/bin/idle3.15 /usr/local/bin/pydoc3.15 /usr/local/bin/python3.15 /usr/local/bin/python3.15-config
+          brew install ldid dpkg make wget unzip jq pipx meson ninja gnu-sed autoconf automake libtool pkgconf pngquant || brew link --overwrite python@3.15
 
       - name: Set PATH
         run: echo "$(brew --prefix make)/libexec/gnubin" >> $GITHUB_PATH
